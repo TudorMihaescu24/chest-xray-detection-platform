@@ -28,21 +28,7 @@ The dataset and trained weights are not included. They are tens of gigabytes, an
 
 ## Screenshots
 
-**New report**, with patient info, X-ray upload and model choice
-
-![New report](screenshots/02-new-report.png)
-
-**Report view** with detections and classification scores
-
-![Report](screenshots/03-report.png)
-
-**Generated diagnostic** (summary, findings, impression, recommendation)
-
-![Report with diagnostic](screenshots/04-report-diagnostic.png)
-
-**Editing detections**: change a box's class and confidence or delete it
-
-![Edit detections](screenshots/06-edit-detections.png)
+Screens that show an X-ray are left out, because the images come from VinDr-CXR and its license doesn't allow sharing them.
 
 **Editing the diagnostic** in a rich text editor (Quill) with live preview
 
@@ -55,10 +41,6 @@ The dataset and trained weights are not included. They are tens of gigabytes, an
 **Share links**, each with an expiry time
 
 ![Exports](screenshots/08-exports.png)
-
-**PDF export**
-
-![PDF export](screenshots/09-pdf-export.png)
 
 **Login**
 
@@ -87,10 +69,6 @@ I trained on [VinDr-CXR](https://vindr.ai/datasets/cxr): 18,000 chest X-rays, ea
 To deal with this, I took the 14 labels from the Kaggle VinBigData competition and merged them into 9 classes: Aortic Enlargement, Cardiomegaly, Pleural Abnormalities, Interstitial Disease, Lung Opacity, Focal Lesions, Other Lesion, Pneumothorax and No Finding.
 
 Different radiologists often drew several boxes around the same finding. Boxes overlapping with IoU above 0.5 were fused with Weighted Boxes Fusion, and boxes with IoU between 0.3 and 0.5 were merged into their union. This cut the annotations from 72,553 to 22,264.
-
-| Before | After |
-| --- | --- |
-| ![Before fusion](diagrams/annotations-before-fusion.png) | ![After fusion](diagrams/annotations-after-fusion.png) |
 
 ## Preprocessing
 
