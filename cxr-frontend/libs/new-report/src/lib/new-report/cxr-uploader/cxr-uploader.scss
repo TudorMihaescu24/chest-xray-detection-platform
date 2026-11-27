@@ -1,0 +1,140 @@
+:host {
+  display: flex;
+  height: 100%;
+  width: 100%;
+
+  p-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+
+  }
+
+
+}
+
+::ng-deep {
+  p-card .p-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+  }
+
+  p-card .p-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  p-card .p-card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 0;
+  }
+}
+
+.container {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: block;
+  padding: 32px;
+  box-sizing: border-box;
+}
+
+::ng-deep .fileUploader .p-fileupload {
+  border: 2px dashed var(--p-surface-400);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+::ng-deep .fileUploader .p-fileupload-header {
+  padding: 0;
+  margin: 0;
+}
+
+
+::ng-deep .fileUploader .p-fileupload-content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  padding: 0;
+}
+
+.fileUploader {
+  cursor: pointer;
+  height: 100%;
+  width: 100%;
+}
+
+.preview {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  padding-bottom: 0;
+}
+
+.centerInfo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: var(--p-surface-400);
+}
+
+.loader {
+  color: var(--p-surface-400);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: fit-content;
+  width: 100%;
+  box-sizing: border-box;
+
+  .spinner {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+
+    p-progress-spinner {
+      width: 100px;
+      height: 100px;
+    }
+
+    .text {
+      position: absolute;
+      margin: 0;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  .currentStatus {
+    margin-top: auto;
+    padding-top: 1rem;
+    text-align: center;
+  }
+}

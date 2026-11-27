@@ -1,0 +1,11 @@
+<p-toast position="bottom-right"></p-toast>
+<div class="container">
+  @if (showResultHeader()) {
+    <lib-result-app-header />
+  } @else if (showHeader()) {
+    <lib-app-header />
+  }
+  <div class="content">
+    <router-outlet />
+  </div>
+</div>

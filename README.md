@@ -2,7 +2,22 @@
 
 A full-stack web app that takes a chest X-ray, finds abnormalities on it, and turns the result into a report a doctor can edit, export as PDF and share. I built it as my bachelor's thesis at the Technical University of Cluj-Napoca.
 
-This repo collects the diagrams, results and screenshots. The source code is private for now.
+This repo has the full source code (app, inference services and training notebooks) plus the diagrams, results and screenshots.
+
+## Repository layout
+
+| Folder | What's in it |
+| --- | --- |
+| `cxr-frontend` | Angular 21 app in an Nx workspace, one library per feature |
+| `cxr-backend` | Spring Boot 4 backend (Gradle) |
+| `cxr-preprocess-classify` | FastAPI service: lung crop, resize and the ResNet50 classifier |
+| `cxr-inference-yolo` | FastAPI service for YOLO11l and YOLO26l |
+| `cxr-inference-detectron2` | FastAPI service for Faster R-CNN and RetinaNet |
+| `cxr-train` | Notebooks for data prep, box fusion, training and evaluation, plus training logs |
+| `diagrams`, `screenshots` | Images used in this README |
+| `docker-compose.yaml` | Starts the whole stack |
+
+The dataset and trained weights are not included. They are tens of gigabytes, and VinDr-CXR can't be redistributed. Bone suppression used [BS-LDM](https://github.com/diaoquesang/BS-LDM), which isn't included here either.
 
 ## What it does
 
@@ -107,3 +122,19 @@ I also wrote a conference paper based on this work: "Detectors and Bone Suppress
 ## Tech stack
 
 Angular, Nx, Quill, Spring Boot, PostgreSQL, MinIO, FastAPI, PyTorch, Ultralytics YOLO, Detectron2, TorchXRayVision, Ollama, Docker Compose.
+
+## Running it
+
+You need Docker with Docker Compose and an NVIDIA GPU (used by the Detectron2 service and Ollama).
+
+1. Put the trained weights next to each service: `best_classificator.pth` in `cxr-preprocess-classify`, `yolo11l.pt` and `yolo26l.pt` in `cxr-inference-yolo`, and `detectron2-resnet50.pth` and `detectron2-retinanet.pth` in `cxr-inference-detectron2`.
+2. Optional: set `MAIL_USERNAME` and `MAIL_PASSWORD` (an SMTP login, for example a Gmail app password) so reports can be sent by email.
+3. Start everything:
+
+   ```sh
+   docker compose up -d --build
+   ```
+
+4. Open http://localhost:4200.
+
+The diagnostic text uses `llama3.2` by default. Pull it once inside the Ollama container with `docker compose exec ollama ollama pull llama3.2`.

@@ -1,0 +1,20 @@
+<p-card class="card">
+  <div class="header-row">
+    <div class="icon">
+      @switch (header()) {
+        @case ('TOTAL') {
+          <svg [size]="28" [strokeWidth]="1.5" lucideShare2></svg>
+        }
+        @case ('ACTIVE') {
+          <svg [size]="28" [strokeWidth]="1.5" lucideClock1></svg>
+        }
+        @case ('EXPIRED') {
+          <svg [size]="28" [strokeWidth]="1.5" lucideClockAlert></svg>
+        }
+      }
+    </div>
+    <span class="header">{{ header() }}</span>
+  </div>
+  <p class="value">{{ value() }}</p>
+  <p class="label">{{ label() }}</p>
+</p-card>

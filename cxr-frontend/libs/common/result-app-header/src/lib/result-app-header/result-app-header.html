@@ -1,0 +1,39 @@
+<p-confirm-dialog/>
+
+<p-toolbar class="header">
+  <div class="left">
+    <svg (click)="setVisible()" class="hamburger" [size]="24" [strokeWidth]="1.5" lucideMenu></svg>
+    <div class="logo">
+      <img src="icon.png" alt="" />
+      <h3>CXRDS</h3>
+    </div>
+
+    <div class="title">
+      <h2>Report</h2>
+      <p>{{ reportId() }}</p>
+    </div>
+  </div>
+
+  <div class="right">
+    <p-selectButton
+      [options]="options"
+      [ngModel]="selectedStatus()"
+      (ngModelChange)="selectedStatus.set($event)"
+      optionLabel="label"
+      optionValue="value"
+    />
+    <p-button size="small"  [loading]="saving()" (click)="save()">
+      <svg [size]="16" [strokeWidth]="1.5" lucideSave></svg>
+      <span pButtonLabel>Save</span>
+    </p-button>
+    <p-button size="small" severity="danger" [loading]="deleting()" (click)="confirm($event)">
+      <svg [size]="16" [strokeWidth]="1.5" lucideTrash2></svg>
+      <span pButtonLabel>Delete</span>
+    </p-button>
+    <p-button class="iconbutton" severity = "secondary" variant="outlined" size="small" (click) = "download()" >
+      <svg [size]="20" [strokeWidth]="1.5" lucideDownload />
+    </p-button>
+  </div>
+</p-toolbar>
+
+<lib-side-menu [(visible)]="isSideVisible"></lib-side-menu>

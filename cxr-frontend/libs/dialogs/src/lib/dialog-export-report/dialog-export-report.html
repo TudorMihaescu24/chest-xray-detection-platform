@@ -1,0 +1,48 @@
+<p-dialog
+  [visible]="visible()"
+  (visibleChange)="visible.set($event)"
+  header="Share Report"
+  [modal]="true"
+  appendTo="body"
+  [style]="{ width: '420px' }"
+>
+  <div class="container">
+    @if (generatedLink()) {
+      <div class="input">
+        <label>Share link</label>
+        <div class="copyLink">
+          <input pInputText [value]="generatedLink()" readonly  />
+          <p-button class="iconbutton" severity = "secondary" variant="outlined" size="small" (click) = "copyLink()" >
+            <svg [size]="20" [strokeWidth]="1.5" lucideCopy />
+          </p-button>
+        </div>
+      </div>
+    }
+    @else {
+      <div class="input">
+        <label>Expires after</label>
+        <div class="inputRow">
+          @for (preset of presets; track preset.hours) {
+            <p-button
+              size="small"
+              [severity]="availableUntil() && isPresetActive(preset.hours) ? 'primary' : 'secondary'"
+              [variant]="availableUntil() && isPresetActive(preset.hours) ? undefined : 'outlined'"
+              (click)="setPreset(preset.hours)"
+            >{{ preset.label }}</p-button>
+          }
+        </div>
+      </div>
+    }
+  </div>
+
+  <ng-template #footer>
+    <p-button label="Cancel" severity="secondary" variant="outlined" size="small" (click)="visible.set(false)" />
+    <p-button
+      label="Generate Link"
+      size="small"
+      [disabled]="!availableUntil() || submitted()"
+      [loading]="loading()"
+      (click)="generate()"
+    />
+  </ng-template>
+</p-dialog>

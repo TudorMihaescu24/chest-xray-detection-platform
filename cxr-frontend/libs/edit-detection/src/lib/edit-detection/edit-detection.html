@@ -1,0 +1,39 @@
+<p-toolbar class="topHeader">
+  <p-button severity="secondary" variant="outlined" size="small" (click)="back()">
+    <svg [size]="18" [strokeWidth]="1.5" lucideChevronLeft></svg>
+    <span pButtonLabel>Back</span>
+  </p-button>
+  <h2>Edit Detections</h2>
+  <p-button size="small" [loading]="saving()" (click)="save()">
+    <svg [size]="16" [strokeWidth]="1.5" lucideSave></svg>
+    <span pButtonLabel>Save</span>
+  </p-button>
+</p-toolbar>
+
+<div class="section">
+  <div>
+    <lib-image-container
+      [reportId]="id"
+      [drawMode]="drawMode()"
+      [scaledBoxes]="scaledBoxes()"
+      [selectedIndex]="selectedIndex()"
+      [hoveredIndex]="hoveredIndex()"
+      [currentDraw]="currentDraw()"
+      [selectedClassId]="selectedClassId()"
+      (startDragEvent)="startDrag($event.event, $event.index)"
+      (startDragCornerEvent)="startDragCorner($event.event, $event.index, $event.corner)"
+      (startDrawEvent)="startDraw($event)"
+    />
+  </div>
+  <div>
+    <lib-info-container
+      [(detections)]="detections"
+      [(selectedIndex)]="selectedIndex"
+      [hoveredIndex]="hoveredIndex()"
+      [drawMode]="drawMode()"
+      [(selectedClassId)]="selectedClassId"
+      (hoverBoxEvent)="hoverBox($event)"
+      (toggleDrawEvent)="toggleDraw()"
+    />
+  </div>
+</div>

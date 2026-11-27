@@ -1,0 +1,18 @@
+# Model weights (too large for git)
+*.pt
+*.pth
+
+# Build output and dependencies
+node_modules/
+dist/
+tmp/
+.angular/
+.nx/
+build/
+.gradle/
+__pycache__/
+
+# Local config
+.env
+.idea/
+.vscode/

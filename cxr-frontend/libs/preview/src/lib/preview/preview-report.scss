@@ -1,0 +1,188 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+
+}
+
+.header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+}
+
+.section {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  padding: 32px;
+  gap: 32px;
+  height: 100%;
+
+  img {
+    border: 2px dashed var(--p-surface-200);
+    border-radius: 4px;
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+  }
+}
+
+.tabHeader {
+  display: grid;
+  grid-template-columns: 0.4fr 1.7fr 0.9fr;
+  font-size: 0.8rem;
+  margin: 0 20px;
+
+  span {
+    letter-spacing: 2px;
+    font-weight: 500;
+    color: var(--p-surface-200);
+    padding-bottom: 4px;
+
+    &:nth-child(1) {
+      grid-column: 2;
+    }
+
+    &:nth-child(2) {
+      grid-column: 3;
+    }
+
+  }
+}
+
+.diagnose {
+  grid-column: 1 / -1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.imageContainer {
+  position: relative;
+
+  .bbox {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.results {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  flex: 1;
+  gap: 32px;
+  min-height: 0;
+}
+
+
+.detection {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  .container {
+    padding: 0 20px;
+  }
+
+  ::ng-deep .p-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  ::ng-deep .p-card-body {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding-top: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  ::ng-deep .p-card-content {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+.hoveredBox {
+  stroke-width: 5px;
+}
+
+.selectedPanel {
+  background-color: var(--p-zinc-800);
+}
+
+.bbox {
+  rect {
+    background-color: red;
+  }
+}
+
+.noDetection {
+  color: var(--p-surface-600);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.panel {
+  cursor: pointer;
+  padding: 8px 0;
+  display: grid;
+  grid-template-columns: 0.4fr 1.7fr 0.9fr;
+  width: 100%;
+  height: 3rem;
+  align-items: center;
+
+  p {
+    grid-column: 2;
+  }
+
+  h2 {
+    grid-column: 3;
+  }
+
+  .circle {
+    justify-self: center;
+    grid-column: 1;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    background-color: var(--p-green-500);
+  }
+
+
+  &:hover {
+    background-color: var(--p-zinc-800);
+    transition: 0.3s ease;
+  }
+}
+
+hr {
+  border: 1px solid var(--p-surface-600);
+  margin: 0;
+
+  &:last-child {
+    display: none;
+  }
+}

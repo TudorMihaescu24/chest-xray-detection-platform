@@ -1,0 +1,35 @@
+<p-dialog
+  header="Send report via email"
+  [visible]="visible()"
+  (visibleChange)="visible.set($event)"
+  [modal]="true"
+  appendTo="body"
+  [style]="{ width: '400px' }"
+>
+  <div class="input">
+    <label for="email">Email address</label>
+    <input
+      pInputText
+      id="email"
+      type="email"
+      placeholder="recipient@example.com"
+      [ngModel]="emailAddress()"
+      (ngModelChange)="emailAddress.set($event)"
+    />
+  </div>
+  <ng-template #footer>
+    <p-button
+      label="Cancel"
+      severity="secondary"
+      size="small"
+      (click)="visible.set(false)"
+    />
+    <p-button
+      label="Send"
+      size="small"
+      [loading]="loading()"
+      [disabled]="!emailAddress().trim()"
+      (click)="sendEmail()"
+    />
+  </ng-template>
+</p-dialog>

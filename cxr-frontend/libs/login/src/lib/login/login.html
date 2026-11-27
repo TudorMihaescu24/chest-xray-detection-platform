@@ -1,0 +1,43 @@
+<div class="container">
+  <p-card styleClass="card">
+    <div class="content">
+      <div class="half form">
+        <h2>Login</h2>
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+          <div class="input">
+            <label for="email">Email</label>
+            <input pInputText id="email" formControlName="email" />
+            @if (submitted() && loginForm.get('password')?.hasError('required')) {
+              <small class="err"> Required. </small>
+            }
+
+            <label for="password">Password</label>
+            <p-password
+              id="password"
+              formControlName="password"
+              [toggleMask]="true"
+              [feedback]="false"
+              [style]="{'width': '100%'}"
+              [inputStyle]="{'width': '100%'}">
+            </p-password>
+            @if (submitted() && loginForm.get('password')?.hasError('required')) {
+              <small class="err"> Required. </small>
+            }
+          </div>
+
+          <div class="redirect">
+            <span>Don't have an account? </span>
+            <a routerLink="/register" >Register</a>
+          </div>
+          <p-button [loading]="loading()" label="Login" styleClass="button" type="submit"></p-button>
+        </form>
+      </div>
+
+      <div class="half">
+        <img src="https://images.pexels.com/photos/4225877/pexels-photo-4225877.jpeg" alt="" />
+      </div>
+
+    </div>
+  </p-card>
+
+</div>

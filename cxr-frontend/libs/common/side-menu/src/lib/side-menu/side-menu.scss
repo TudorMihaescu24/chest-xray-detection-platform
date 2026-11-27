@@ -1,0 +1,96 @@
+:host {
+  ::ng-deep .p-drawer {
+    background-color: var(--p-surface-950);
+  }
+
+  ::ng-deep .active-link button {
+    background-color: var(--p-surface-600) !important;
+  }
+
+  ::ng-deep .link button {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 16px;
+    width: 100%;
+    background-color: transparent;
+    border: none;
+
+    &:hover, &:active {
+      border: none;
+      outline: none;
+    }
+
+    span, svg {
+      color: var(--p-surface-100);
+    }
+
+    span {
+      text-align: left;
+      font-size: 1rem;
+    }
+
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  img {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+
+  h3 {
+    margin: 0;
+    font-weight: 700;
+    font-size: 1.3rem;
+    letter-spacing: 0.08rem;
+  }
+}
+
+.linkGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 0;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--p-surface-700);
+  margin: 0 0 8px;
+}
+
+.user {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 4px;
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.userName {
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.userEmail {
+  font-size: 0.75rem;
+  color: var(--p-zinc-500);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

@@ -1,0 +1,101 @@
+:host {
+  ::ng-deep .p-toolbar {
+    background-color: #121212 !important;
+    border-radius: 0;
+    border: none;
+    border-bottom: 1px solid var(--p-surface-600);
+  }
+
+  ::ng-deep .bottomHeader {
+    background-color: #121212 !important;
+    border-radius: 0;
+    border: none;
+    border-top: 1px solid var(--p-surface-600);
+  }
+
+  ::ng-deep .topHeader {
+    padding: 8px 32px;
+    height: 60px;
+  }
+
+  ::ng-deep .p-dialog {
+    width: 30vw;
+  }
+}
+
+.all {
+  align-items: center;
+  justify-items: center;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+
+  .report {
+    justify-self: start;
+  }
+
+  .btn {
+    justify-self: end;
+  }
+}
+
+.container, .report {
+  display: flex;
+  flex-direction: row;
+  gap: 32px;
+
+  .info {
+    display: flex;
+    flex-direction: column;
+
+    .title {
+      color: var(--p-surface-200);
+      padding-bottom: 3px;
+    }
+
+    span {
+      font-size: 0.8rem;
+    }
+  }
+
+  .name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    span {
+      text-transform: capitalize;
+    }
+  }
+
+  hr {
+    border: 1px solid var(--p-surface-600);
+    margin: 4px 0;
+
+    &:last-child {
+      display: none;
+    }
+  }
+}
+
+.modelInfo {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  justify-self: start;
+
+  .title {
+    color: var(--p-surface-200);
+    padding-bottom: 3px;
+  }
+
+  span {
+    font-size: 0.8rem;
+  }
+}
+
+.field {
+  padding: 8px;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+}

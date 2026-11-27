@@ -1,0 +1,51 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2015",
+    "module": "esnext",
+    "lib": ["es2020", "dom"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@org/api/products": ["libs/api/products/src/index.ts"],
+      "@org/models": ["libs/shared/models/src/index.ts"],
+      "@org/shop/data": ["libs/shop/data/src/index.ts"],
+      "@org/shop/feature-product-detail": [
+        "libs/shop/feature-product-detail/src/index.ts"
+      ],
+      "@org/shop/feature-products": ["libs/shop/feature-products/src/index.ts"],
+      "@org/shop/shared-ui": ["libs/shop/shared-ui/src/index.ts"],
+      "@org/app-header": ["libs/common/app-header/src/index.ts"],
+      "@org/login": ["libs/login/src/index.ts"],
+      "@org/register": ["libs/register/src/index.ts"],
+      "@org/dashboard": ["libs/dashboard/src/index.ts"],
+      "@org/home": ["libs/home/src/index.ts"],
+      "@org/data-access": ["libs/common/data-access/src/index.ts"],
+      "@org/file-uploader": ["libs/file-uploader/src/index.ts"],
+      "@org/classification-report": ["libs/classification-report/src/index.ts"],
+      "@org/detection-report": ["libs/detection-report/src/index.ts"],
+      "@org/diagnostic-report": ["libs/diagnostic-report/src/index.ts"],
+      "@org/auth-layout": ["libs/common/auth-layout/src/index.ts"],
+      "@org/dashboard-edit": ["libs/dashboard-edit/src/index.ts"],
+      "@org/new-report": ["libs/new-report/src/index.ts"],
+      "@org/homepage": ["libs/homepage/src/index.ts"],
+      "@org/results": ["libs/results/src/index.ts"],
+      "@org/side-menu": ["libs/common/side-menu/src/index.ts"],
+      "@org/result-app-header": ["libs/common/result-app-header/src/index.ts"],
+      "@org/edit-diagnostic": ["libs/edit-diagnostic/src/index.ts"],
+      "@org/edit-detection": ["libs/edit-detection/src/index.ts"],
+      "@org/exports": ["libs/exports/src/index.ts"],
+      "@org/preview": ["libs/preview/src/index.ts"],
+      "@org/dialogs": ["libs/dialogs/src/index.ts"]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}

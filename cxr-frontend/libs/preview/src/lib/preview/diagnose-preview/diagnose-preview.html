@@ -1,0 +1,17 @@
+<p-card class="diagnose">
+  <ng-template #header>
+    <div class="header">
+      <div class="p-card-title">Diagnostic Report</div>
+    </div>
+  </ng-template>
+
+  <p-scrollPanel class="scroll" [style]="{ width: '100%', height: '100%' }">
+    @if (diagnostic()) {
+      <div class="markdown" [innerHTML]="renderedMarkdown()"></div>
+    } @else {
+      <div class="empty">
+        <p>No diagnostic generated yet. Click <strong>Generate</strong> to create one.</p>
+      </div>
+    }
+  </p-scrollPanel>
+</p-card>

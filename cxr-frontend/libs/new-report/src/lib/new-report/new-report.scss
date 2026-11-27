@@ -1,0 +1,57 @@
+:host {
+  ::ng-deep .p-toolbar {
+    background-color: #121212 !important;
+    border-radius: 0;
+    border: none;
+    border-bottom: 1px solid var(--p-surface-600);
+  }
+
+  ::ng-deep .bottomHeader {
+    background-color: #121212 !important;
+    border-radius: 0;
+    border: none;
+    border-top: 1px solid var(--p-surface-600);
+  }
+
+  ::ng-deep .select {
+      width: 300px;
+      margin: 6px;
+  }
+
+  ::ng-deep .topHeader {
+    padding: 0 !important;
+  }
+}
+
+:host {
+  display: flex;
+  height: 100%;
+  width: 100%;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+
+  .grouped {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    padding: 32px;
+  }
+}
+
+.toResult {
+  grid-column: span 2;
+}
+
+
+.modelSelect {
+  display: flex;
+  padding: 0 16px;
+  gap: 16px;
+}

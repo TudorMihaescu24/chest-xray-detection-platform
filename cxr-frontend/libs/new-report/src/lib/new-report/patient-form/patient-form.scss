@@ -1,0 +1,49 @@
+:host {
+  display: flex;
+  height: 100%;
+  width: 100%;
+
+  p-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+
+
+  }
+}
+
+.form {
+  padding: 8px;
+  padding-top: 16px;
+}
+
+.header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+}
+
+.dialog {
+  width: 100vw;
+}
+
+.buttonGroup {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+
+.input {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 16px;
+}
+
+
+
+

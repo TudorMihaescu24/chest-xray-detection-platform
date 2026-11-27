@@ -1,0 +1,20 @@
+<p-card class="card">
+  <div class="header-row">
+    <div class="icon">
+      @switch (header()) {
+        @case ('TOTAL') {
+          <svg [size]="28" [strokeWidth]="1.5" lucideFiles></svg>
+        }
+        @case ('DRAFTS') {
+          <svg [size]="28" [strokeWidth]="1.5" lucideFileClock></svg>
+        }
+        @case ('COMPLETED') {
+          <svg [size]="28" [strokeWidth]="1.5" lucideFileCheck></svg>
+        }
+      }
+    </div>
+    <span class="header">{{ header() }}</span>
+  </div>
+  <p class="value">{{ value() }}</p>
+  <p class="label">{{ label() }}</p>
+</p-card>

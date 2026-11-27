@@ -1,0 +1,27 @@
+<p-card>
+  <ng-template #header>
+    <div class="header">
+      <div class="p-card-title">Classification Report</div>
+    </div>
+  </ng-template>
+
+  <div class="container">
+    <div class="class">
+      <span class="cls">CLASS</span>
+      <span class="conf">CONFIDENCE</span>
+
+      @for (r of results(); track $index; let i = $index) {
+        <span class="index"> {{ "0" + $index }}</span>
+        <span [style.color]="affectionService.colorOf(r.class_id)">{{ affectionService.nameOf(r.class_id) }}</span>
+        <span class="percent">{{ r.confidence + "%" }}</span>
+        <div class="progressBar">
+          <div
+            class="value"
+            [style.background-color]="affectionService.colorOf(r.class_id)"
+            [style.width.%]="r.confidence ">
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</p-card>

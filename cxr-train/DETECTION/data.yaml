@@ -1,0 +1,16 @@
+path: ./dataset-new
+train: images/train        
+val: images/val
+test: images/test
+
+nc: 8
+
+names:
+    0: Aortic Enlargement
+    1: Cardiomegaly
+    2: Lung Opacity
+    3: Interstitial Disease
+    4: Pleural Abnormalities
+    5: Focal Lesions
+    6: Pneumothorax
+    7: Other lesion

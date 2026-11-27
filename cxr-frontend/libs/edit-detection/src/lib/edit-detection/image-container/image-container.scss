@@ -1,0 +1,35 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.imageContainer {
+  position: relative;
+  height: 100%;
+
+  &.draw-mode img {
+    cursor: crosshair;
+  }
+
+  img {
+    border: 2px dashed var(--p-surface-600);
+    border-radius: 4px;
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .bbox {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.hoveredBox {
+  stroke-width: 5px;
+}

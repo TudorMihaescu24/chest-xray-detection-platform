@@ -1,0 +1,119 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: postgres_db
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-password}
+      POSTGRES_DB: ${POSTGRES_DB:-mydatabase}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  minio:
+    image: minio/minio
+    ports:
+      - "9000:9000"   
+      - "9001:9001"  
+    environment:
+      MINIO_ROOT_USER: admin
+      MINIO_ROOT_PASSWORD: admin123
+    command: server /data --console-address ":9001"
+    volumes:
+      - minio_data:/data
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "-c", "ollama serve & sleep 5 && ollama pull llama3.2 && wait"]
+
+  cxr-preprocess-classify:
+    build:
+      context: ./cxr-preprocess-classify
+    container_name: cxr_preprocess_classify
+    ports:
+      - "8001:8000"
+    volumes:
+      - model_cache:/root/.cache
+    restart: unless-stopped
+
+  cxr-inference-yolo:
+    build:
+      context: ./cxr-inference-yolo
+    container_name: cxr_inference_yolo
+    ports:
+      - "8002:8000"
+    volumes:
+      - model_cache:/root/.cache
+    restart: unless-stopped
+
+  cxr-inference-detectron2:
+    build:
+      context: ./cxr-inference-detectron2
+    container_name: cxr_inference_detectron2
+    ports:
+      - "8003:8000"
+    volumes:
+      - model_cache:/root/.cache
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
+
+  cxr-backend:
+    build:
+      context: ./cxr-backend
+    container_name: cxr_backend
+    ports:
+      - "8080:8080"
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-mydatabase}
+      DB_USER: ${POSTGRES_USER:-postgres}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-password}
+      MINIO_URL: http://minio:9000
+      MINIO_PUBLIC_URL: http://localhost:9000
+      OLLAMA_URL: http://ollama:11434
+      PYTHON_PREPROCESS_URL: http://cxr-preprocess-classify:8000
+      PYTHON_YOLO_URL: http://cxr-inference-yolo:8000
+      PYTHON_DETECTRON2_URL: http://cxr-inference-detectron2:8000
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+    depends_on:
+      - db
+      - minio
+      - ollama
+    restart: unless-stopped
+
+  cxr-frontend:
+    build:
+      context: ./cxr-frontend
+    container_name: cxr_frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - cxr-backend
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  minio_data:
+  ollama_data:
+  model_cache:

@@ -1,0 +1,48 @@
+:host {
+  ::ng-deep .p-input {
+    width: 100%;
+  }
+
+
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 0;
+  width: 100%;
+}
+
+.copyLink {
+  display: grid;
+  grid-template-rows: 1fr;
+  grid-template-columns: 3fr 1fr;
+  gap: 8px;
+
+  ::ng-deep button {
+    align-self: center;
+    justify-self: center;
+    height: 33px !important;
+      width: 33px !important;
+      padding: 8px !important;
+  }
+}
+
+.inputRow {
+  display: flex;
+  flex-direction: row;
+  padding: 4px 0;
+  gap: 8px;
+}
+
+.input{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--p-surface-300);
+  }
+}

@@ -1,0 +1,92 @@
+<div class="container">
+  <p-card styleClass="card">
+    <div class="content">
+      <div class="half form">
+        <h2>Create an account</h2>
+        <form (ngSubmit)="onSubmit()" [formGroup]="registerForm">
+          <div class="input">
+            <label for="email">Email</label>
+            <input formControlName="email" id="email" pInputText />
+            @if (submitted()) {
+              @if (registerForm.get('email')?.hasError('required')) {
+                <small class="err"> Required. </small>
+              } @else if (registerForm.get('email')?.hasError('email')) {
+                <small class="err"> Email is not valid. </small>
+              }
+            }
+          </div>
+
+          <div class="inputGroup">
+            <div class="input">
+              <label for="firstName">First Name:</label>
+              <input formControlName="firstName" id="firstName" pInputText />
+              @if (submitted()) {
+                @if (registerForm.get('firstName')?.hasError('required')) {
+                  <small class="err"> Required. </small>
+                }
+              }
+            </div>
+
+            <div class="input">
+              <label for="lastName">First Name:</label>
+              <input formControlName="lastName" id="lastName" pInputText />
+              @if (submitted()) {
+                @if (registerForm.get('lastName')?.hasError('required')) {
+                  <small class="err"> Required. </small>
+                }
+              }
+            </div>
+          </div>
+
+          <div class="input">
+            <label for="password">Password</label>
+            <p-password
+              [feedback]="false"
+              [inputStyle]="{'width': '100%'}"
+              [style]="{'width': '100%'}"
+              [toggleMask]="true"
+              formControlName="password"
+              id="password">
+            </p-password>
+            @if (submitted()) {
+              @if (registerForm.get('password')?.hasError('required')) {
+                <small class="err"> Required. </small>
+              } @else if (registerForm.get('password')?.hasError('minlength')) {
+                <small class="err"> Password too short. </small>
+              }
+            }
+          </div>
+          <div class="input">
+            <label for="password">Confirm Password</label>
+            <p-password
+              [feedback]="false"
+              [inputStyle]="{'width': '100%'}"
+              [style]="{'width': '100%'}"
+              [toggleMask]="true"
+              formControlName="confirmPassword"
+              id="confirmPassword">
+            </p-password>
+            @if (submitted()) {
+              @if (registerForm.get('confirmPassword')?.hasError('required')) {
+                <small class="err"> Required. </small>
+              } @else if (registerForm.get('confirmPassword')?.hasError('mismatch')) {
+                <small class="err"> Passwords do not match. </small>
+              }
+            }
+          </div>
+          <div class="redirect">
+            <span>Do you have an account? </span>
+            <a routerLink="/login">Login</a>
+          </div>
+          <p-button [loading]="loading()" label="Register" styleClass="button" type="submit"></p-button>
+        </form>
+      </div>
+
+      <div class="half">
+        <img alt="" src="https://images.pexels.com/photos/4225877/pexels-photo-4225877.jpeg" />
+      </div>
+
+    </div>
+  </p-card>
+
+</div>

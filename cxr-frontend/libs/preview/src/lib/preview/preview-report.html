@@ -1,0 +1,92 @@
+@if(notFound())
+{
+  <div class="noDetection">
+    <svg [size]="64" [strokeWidth]="1.5" lucideCircleAlert></svg>
+    <p>The report does not exist</p>
+  </div>
+} @else if (expired())
+{
+  <div class="noDetection">
+    <svg [size]="64" [strokeWidth]="1.5" lucideCircleAlert></svg>
+    <p>The link has expired</p>
+  </div>
+}@else {
+<lib-patient-preview
+  [patient]="patient()"
+  [modelName]="preview()?.modelName ?? ''"
+  [med]="medic()"
+  [reportId]="preview()?.reportId?? ''"
+></lib-patient-preview>
+<div class="section">
+  <div class="imageContainer">
+    <img #img [src]="image()" alt="CXR" />
+    <svg class="bbox">
+      <g>
+        @for (box of scaledBoxes(); track $index) {
+          @if (selectedIndex() === -1 || isSelected($index)) {
+            <rect [attr.x]="box.x"
+                  [attr.y]="box.y"
+                  [attr.rx]="4"
+                  [attr.ry]="4"
+                  [attr.width]="box.width"
+                  [attr.height]="box.height"
+                  [attr.fill]="!isSelected($index) ? affectionService.colorOf(box.class_id) : 'transparent'"
+                  [class.hoveredBox]="isHovered($index)"
+                  [attr.stroke]="affectionService.colorOf(box.class_id)"
+                  fill-opacity="0.2"
+                  fill="none"
+                  stroke-width="2" />
+          }
+        }
+      </g>
+    </svg>
+  </div>
+  <div class="results">
+    <p-card class="detection">
+      <ng-template #header>
+        <div class="header">
+          <div class="p-card-title">Detection Report</div>
+        </div>
+        <div class="tabHeader">
+          <span>CLASS</span>
+          <span>CONFIDENCE</span>
+        </div>
+      </ng-template>
+
+      @if (scaledBoxes().length === 0) {
+        <div class="noDetection">
+          <svg [size]="64" [strokeWidth]="1.5" lucideAlertCircle></svg>
+          <p>No detections found</p>
+        </div>
+      } @else {
+        <p-scrollPanel [style]="{ width: '100%', height: '100%' }">
+          <div class="container">
+            @for (r of scaledBoxes(); track $index) {
+              <div class="panel"
+                   [class.selectedPanel]="isSelected($index) || isHovered($index)"
+                   (click)="selectBox($index)"
+                   (mouseenter)="hoverBox($index)"
+                   (mouseleave)="hoverBox(-1)"
+              >
+                <span class="circle" [style.background-color]="affectionService.colorOf(r.class_id)"></span>
+                <span>{{ affectionService.nameOf(r.class_id) }}</span>
+                <span [style.color]="affectionService.colorOf(r.class_id)">{{ r.confidence }}%</span>
+              </div>
+              <hr />
+            }
+          </div>
+        </p-scrollPanel>
+      }
+    </p-card>
+
+    <lib-classification-preview [results]="classifications()"></lib-classification-preview>
+
+    <div class="diagnose">
+
+      <lib-diagnose-preview
+        [diagnostic]="preview()?.diagnostic ?? null"
+      ></lib-diagnose-preview>
+    </div>
+  </div>
+</div>
+}

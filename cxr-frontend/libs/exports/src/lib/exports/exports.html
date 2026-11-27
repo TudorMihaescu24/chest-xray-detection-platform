@@ -1,0 +1,18 @@
+<div class="container">
+  <lib-info-card header="TOTAL" [value]="noOfExports()" label="Reports"></lib-info-card>
+  <lib-info-card header="ACTIVE" [value]="totalActive()" label="Reports"></lib-info-card>
+  <lib-info-card header="EXPIRED" [value]="totalExpired()" label="Reports"></lib-info-card>
+
+  <p-card class="reports">
+    <lib-table-component [exports]="pagedExports()" (reload)="ngOnInit()"></lib-table-component>
+    <ng-template #footer>
+      <p-paginator
+        class="paginator"
+        [first]="first()"
+        [rows]="rows()"
+        [totalRecords]="exports().length"
+        (onPageChange)="onPageChange($event)"
+      />
+    </ng-template>
+  </p-card>
+</div>

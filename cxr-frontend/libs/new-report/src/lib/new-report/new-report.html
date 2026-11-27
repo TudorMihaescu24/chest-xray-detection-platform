@@ -1,0 +1,22 @@
+<div class="container">
+  <p-toolbar class="topHeader">
+    <lib-result-info [stateNo]="stateNo()" [hasError]="hasError()"></lib-result-info>
+  </p-toolbar>
+
+  <div class="grouped">
+    <lib-patient-form [submitted]="submitted()" (formPatient)="patient.set($event)" />
+    <lib-cxr-uploader [loading]="loading()" (formUpload)="file.set($event)" />
+  </div>
+  <p-toolbar class="bottomHeader">
+      <div class = "modelSelect">
+        <p>Select the model for inference: </p>
+      <p-select [options]="modelOptions" [ngModel]="selectedModel()" (ngModelChange)="selectedModel.set($event)" optionLabel="label" optionValue="value" class="select" />
+      </div>
+
+      <p-button size="small" (click)="onSubmit()">
+        <svg [size]="16" [strokeWidth]="1.5" lucideFile></svg>
+        <span pButtonLabel>Create Report</span>
+      </p-button>
+  </p-toolbar>
+
+</div>

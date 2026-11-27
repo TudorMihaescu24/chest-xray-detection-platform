@@ -1,0 +1,150 @@
+<p-card class="detection">
+  <ng-template #header>
+    <div class="header">
+      <div class="p-card-title">Detection Report</div>
+    </div>
+    <div class="tabHeader">
+      @if(detections().length !== 0)
+      {
+      <span>CLASS</span>
+      <span>CONFIDENCE</span>
+      <span></span>
+      }
+    </div>
+  </ng-template>
+
+  @if (detections().length === 0) {
+    <div class="noDetection">
+      <svg [size]="64" [strokeWidth]="1.5" lucideCircleAlert></svg>
+      <p>No detections found</p>
+    </div>
+  } @else {
+    <p-scrollPanel [style]="{ width: '100%', height: '100%' }">
+      <div class="container">
+        @for (r of detections(); track $index) {
+          <div (click)="selectBox($index)"
+               (mouseenter)="hoverBoxEvent.emit($index)"
+               (mouseleave)="hoverBoxEvent.emit(-1)"
+               [class.selectedPanel]="isSelected($index) || isHovered($index)"
+               class="panel"
+          >
+            <span [style.background-color]="affectionService.colorOf(r.class_id)" class="circle"></span>
+            <span>{{ affectionService.nameOf(r.class_id) }}</span>
+            <span [style.color]="affectionService.colorOf(r.class_id)">{{ r.confidence.toFixed(2) }}%</span>
+            <span class="options">
+              <p-button (click)="setActive($index); $event.stopPropagation()" class="iconbutton" severity="secondary" size="small" variant="outlined">
+                @if (expandedRow() === $index) {
+                  <svg [size]="16" [strokeWidth]="1.5" lucideChevronUp />
+                } @else {
+                  <svg [size]="16" [strokeWidth]="1.5" lucideChevronDown />
+                }
+              </p-button>
+              <p-button (click)="deleteDetection($index); $event.stopPropagation()" class="iconbutton" severity="danger" size="small" variant="outlined">
+                <svg [size]="16" [strokeWidth]="1.5" lucideTrash2 />
+              </p-button>
+            </span>
+          </div>
+          @if (expandedRow() === $index) {
+            <div class="expandedPanel">
+              <div class="input">
+                <label>Class</label>
+                <p-select
+                  [ngModel]="r.class_id"
+                  (ngModelChange)="updateClass($index, $event)"
+                  [options]="affectionService.all()"
+                  [style]="{ flex: 1 }"
+                  optionLabel="name"
+                  optionValue="id"
+                  placeholder="Select class"
+                >
+                  <ng-template #selectedItem let-item>
+                    @if (item) {
+                      <div class="class-option">
+                        <span [style.background]="item.color" class="class-dot"></span>
+                        {{ item.name }}
+                      </div>
+                    }
+                  </ng-template>
+                  <ng-template #item let-item>
+                    <div class="class-option">
+                      <span [style.background]="item.color" class="class-dot"></span>
+                      {{ item.name }}
+                    </div>
+                  </ng-template>
+                </p-select>
+              </div>
+              <div class="slider">
+                <label>Confidence</label>
+                <div>
+                  <p-slider
+                    [ngModel]="r.confidence"
+                    (ngModelChange)="updateConfidence($index, $event)"
+                    [min]="0"
+                    [max]="100"
+                    [step]="0.01"
+                  />
+                  <p>{{ r.confidence.toFixed(2) }}%</p>
+                </div>
+              </div>
+            </div>
+          }
+          <hr />
+        }
+      </div>
+    </p-scrollPanel>
+  }
+
+  <ng-template #footer>
+    <div class="footer-actions">
+      <p-select
+        (ngModelChange)="selectedClassId.set($event)"
+        [ngModel]="selectedClassId()"
+        [options]="affectionService.all()"
+        [style]="{ flex: 1 }"
+        optionLabel="name"
+        optionValue="id"
+        placeholder="Select class"
+      >
+        <ng-template #selectedItem let-item>
+          @if (item) {
+            <div class="class-option">
+              <span [style.background]="item.color" class="class-dot"></span>
+              {{ item.name }}
+            </div>
+          }
+        </ng-template>
+        <ng-template #item let-item>
+          <div class="class-option">
+            <span [style.background]="item.color" class="class-dot"></span>
+            {{ item.name }}
+          </div>
+        </ng-template>
+        <ng-template #footer>
+          <div class="select-footer">
+            <p-button
+              (click)="openCreateDialog()"
+              (mousedown)="$event.preventDefault()"
+              fluid
+              icon="pi pi-plus"
+              label="New Affection"
+              severity="secondary"
+              size="small"
+              text
+            />
+          </div>
+        </ng-template>
+      </p-select>
+      <p-button
+        (click)="toggleDrawEvent.emit()"
+        [severity]="drawMode() ? 'danger' : 'secondary'"
+        [variant]="drawMode() ? undefined : 'outlined'"
+        size="small"
+      >
+        <svg [size]="16" [strokeWidth]="1.5" lucidePlus></svg>
+        <span pButtonLabel>{{ drawMode() ? 'Cancel' : 'Draw' }}</span>
+      </p-button>
+    </div>
+  </ng-template>
+</p-card>
+
+<lib-dialog-create-affection [(visible)]="dialogVisible" >

@@ -1,0 +1,59 @@
+<div class="page">
+  <p-toolbar class="topHeader">
+    <p-button severity="secondary" variant="outlined" size="small" (click)="back()">
+      <svg [size]="18" [strokeWidth]="1.5" lucideChevronLeft></svg>
+      <span pButtonLabel>Back</span>
+    </p-button>
+    <h2>Edit Diagnostic</h2>
+    <p-button size="small" [loading]="saving()" (click)="save()">
+      <svg [size]="16" [strokeWidth]="1.5" lucideSave></svg>
+      <span pButtonLabel>Save</span>
+    </p-button>
+  </p-toolbar>
+
+  <div class="content">
+    <p-card>
+      <ng-template #header>
+        <div class="header">
+          <div class="p-card-title">Editor</div>
+          <p-selectButton
+            [options]="sectionOptions"
+            [(ngModel)]="activeSection"
+            optionLabel="label"
+            optionValue="value"
+          />
+        </div>
+      </ng-template>
+
+      <div class="editor-body">
+        @for (section of sections; track section) {
+          @if (section === activeSection) {
+            <p-editor
+              class="section-editor"
+              [ngModel]="fields()[section]"
+              (ngModelChange)="update(section, $event)"
+            >
+              <ng-template #header>
+                <span class="ql-formats">
+                  <button class="ql-bold"></button>
+                  <button class="ql-italic"></button>
+                  <button class="ql-underline"></button>
+                </span>
+                <span class="ql-formats">
+                  <button class="ql-list" value="ordered"></button>
+                  <button class="ql-list" value="bullet"></button>
+                </span>
+              </ng-template>
+            </p-editor>
+          }
+        }
+      </div>
+    </p-card>
+
+    <p-card header="Preview">
+      <p-scroll-panel [style]="{ width: '100%', height: '100%' }">
+        <div class="preview" [innerHTML]="preview()"></div>
+      </p-scroll-panel>
+    </p-card>
+  </div>
+</div>

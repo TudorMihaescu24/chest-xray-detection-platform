@@ -1,0 +1,48 @@
+<p-toolbar class="topHeader">
+  <div class="all">
+    <div class = "container">
+      <div class="info">
+        <span class="title">MEDIC NAME</span>
+        <span class="value">{{ med().firstName + ' ' + med().lastName }}</span>
+      </div>
+      <hr />
+      <div class="info">
+        <span class="title">MEDIC EMAIL</span>
+        <span class="value">{{ med().email }}</span>
+      </div>
+      <hr />
+      <div class="info">
+        <span class="title">MODEL</span>
+        <span class="value">{{ modelName() }}</span>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="name">
+        <p-avatar [label]="patient().firstName[0] + patient().lastName[0]" size="normal"></p-avatar>
+        <span>{{ patient().firstName.toLowerCase() + ' ' + patient().lastName.toLowerCase() }}</span>
+      </div>
+      <hr />
+      <div class="info">
+        <span class="title">DATE OF BIRTH</span>
+        <span class="value">{{ patient().dateOfBirth | date: 'dd.MM.yyyy' }}</span>
+      </div>
+      <hr />
+      <div class="info">
+        <span class="title">GENDER</span>
+        <span class="value">{{ patient().gender }}</span>
+      </div>
+      <hr />
+      <div class="info">
+        <span class="title">EMAIL</span>
+        <span class="value">{{ patient().email }}</span>
+      </div>
+    </div>
+    <div>
+      <p-button class="iconbutton" severity = "secondary" variant="outlined" size="small" (click) = "download()" >
+        <svg [size]="20" [strokeWidth]="1.5" lucideDownload />
+      </p-button>
+    </div>
+  </div>
+</p-toolbar>
+

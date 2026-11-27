@@ -1,0 +1,47 @@
+<p-card header="Patient Info">
+  <div class="container">
+    <form [formGroup]="patientForm" class="form">
+      <div class="inputGroup">
+        <div class="input">
+          <label for="firstName">First Name</label>
+          <input formControlName="firstName" id="firstName" pInputText />
+          @if (submitted() && patientForm.get('firstName')?.hasError('required')) {
+            <small class="err">Required.</small>
+          }
+        </div>
+
+        <div class="input">
+          <label for="lastName">Last Name</label>
+          <input formControlName="lastName" id="lastName" pInputText />
+          @if (submitted() && patientForm.get('lastName')?.hasError('required')) {
+            <small class="err">Required.</small>
+          }
+        </div>
+      </div>
+
+      <div class="input">
+        <label for="email">Email</label>
+        <input formControlName="email" id="email" pInputText />
+        @if (submitted() && patientForm.get('email')?.hasError('required')) {
+          <small class="err">Required.</small>
+        }
+      </div>
+
+      <div class="input">
+        <label for="dateOfBirth">Date of Birth</label>
+        <p-date-picker formControlName="dateOfBirth" dateFormat="dd.mm.yy" placeholder="dd.mm.yyyy" />
+        @if (submitted() && patientForm.get('dateOfBirth')?.hasError('required')) {
+          <small class="err">Required.</small>
+        }
+      </div>
+
+      <div class="input">
+        <label for="gender">Gender</label>
+        <p-select [options]="genderOptions" formControlName="gender" placeholder="Select the gender" />
+        @if (submitted() && patientForm.get('gender')?.hasError('required')) {
+          <small class="err">Required.</small>
+        }
+      </div>
+    </form>
+  </div>
+</p-card>

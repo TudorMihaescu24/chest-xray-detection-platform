@@ -1,0 +1,85 @@
+<p-toolbar class="topHeader">
+
+
+  <div class="all">
+    <div class="modelInfo">
+      <span class="title">MODEL</span>
+      <span class="value">{{ modelName() }}</span>
+    </div>
+    <div class="container">
+      <div class="name">
+        <p-avatar [label]="patient().firstName[0] + patient().lastName[0]" size="normal"></p-avatar>
+        <span>{{ patient().firstName.toLowerCase() + ' ' + patient().lastName.toLowerCase() }}</span>
+      </div>
+      <hr />
+      <div class="info">
+        <span class="title">DATE OF BIRTH</span>
+        <span class="value">{{ patient().dateOfBirth | date: 'dd.MM.yyyy' }}</span>
+      </div>
+      <hr />
+      <div class="info">
+        <span class="title">GENDER</span>
+        <span class="value">{{ patient().gender }}</span>
+      </div>
+      <hr />
+      <div class="info">
+        <span class="title">EMAIL</span>
+        <span class="value">{{ patient().email }}</span>
+      </div>
+    </div>
+    <div class="btn">
+      <p-button size="small" variant="outlined" severity="secondary" (click)="openEdit()">
+        <svg [size]="16" [strokeWidth]="1.5" lucideEdit></svg>
+        <span pButtonLabel>Edit</span>
+      </p-button>
+    </div>
+  </div>
+</p-toolbar>
+
+<p-dialog [(visible)]="edit" [modal]="true" header="Edit Patient">
+  <form [formGroup]="form" class="dialogForm">
+    <div class="field">
+      <label for="firstName">First Name</label>
+      <input id="firstName" pInputText formControlName="firstName" />
+      @if (submitted() && form.get('firstName')?.hasError('required')) {
+        <small class="err">Required.</small>
+      }
+    </div>
+    <div class="field">
+      <label for="lastName">Last Name</label>
+      <input id="lastName" pInputText formControlName="lastName" />
+      @if (submitted() && form.get('lastName')?.hasError('required')) {
+        <small class="err">Required.</small>
+      }
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" pInputText formControlName="email" />
+      @if (submitted() && form.get('email')?.hasError('required')) {
+        <small class="err">Required.</small>
+      } @else if (submitted() && form.get('email')?.hasError('email')) {
+        <small class="err">Email is not valid.</small>
+      }
+    </div>
+    <div class="field">
+      <label for="gender">Gender</label>
+      <p-select id="gender" formControlName="gender" [options]="genderOptions" placeholder="Select gender" />
+      @if (submitted() && form.get('gender')?.hasError('required')) {
+        <small class="err">Required.</small>
+      }
+    </div>
+    <div class="field">
+      <label for="dob">Date of Birth</label>
+      <p-date-picker id="dob" formControlName="dateOfBirth" dateFormat="dd.mm.yy" placeholder="dd.mm.yyyy" appendTo="body" />
+      @if (submitted() && form.get('dateOfBirth')?.hasError('required')) {
+        <small class="err">Required.</small>
+      } @else if (submitted() && form.get('dateOfBirth')?.hasError('minAge')) {
+        <small class="err">Patient must be at least 18 years old.</small>
+      }
+    </div>
+  </form>
+  <ng-template #footer>
+    <p-button label="Cancel" severity="danger" (click)="cancel()" />
+    <p-button label="Save" severity="primary" [loading]="saving()" (click)="save()" />
+  </ng-template>
+</p-dialog>

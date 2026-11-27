@@ -1,0 +1,80 @@
+:host ::ng-deep .header
+{
+  background-color: #121212 !important;
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid var(--p-surface-600) !important;
+}
+
+.header {
+  margin: 0;
+  padding: 0 32px;
+  background: var(--p-zinc-900);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--p-zinc-700);
+  height: 64px;
+  flex-shrink: 0;
+
+  .logo{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+
+    h3{
+      margin: 0;
+      padding: 0;
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: 0.1rem;
+    }
+
+    img {
+      margin: 0;
+      padding: 0;
+      width: 1.6rem;
+      height: 1.6rem;
+    }
+  }
+}
+
+.buttonGroup {
+  display: flex;
+  gap: 16px;
+}
+.left {
+  gap: 32px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+
+  .hamburger {
+    cursor: pointer;
+  }
+}
+
+
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 8px 32px;
+
+  p {
+    font-size: 0.8rem;
+    color: var(--p-surface-200);
+  }
+
+  h2 {
+    font-size: 1.4rem;
+  }
+
+  h2, p {
+    margin: 0;
+  }
+}

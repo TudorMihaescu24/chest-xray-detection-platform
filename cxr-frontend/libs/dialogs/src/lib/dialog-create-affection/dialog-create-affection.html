@@ -1,0 +1,46 @@
+<p-dialog
+  (visibleChange)="visible.set($event)"
+  [modal]="true"
+  [style]="{ width: '360px' }"
+  [visible]="visible()"
+  appendTo="body"
+  header="New Affection"
+>
+  <form [formGroup]="affectionForm" class="dialog-body">
+    <div class="input">
+      <label>Name</label>
+      <input
+        formControlName="name"
+        pInputText
+        style="width: 100%"
+      />
+    </div>
+
+    <div class="input">
+      <label>Color</label>
+      <div class="color">
+        <p-colorpicker formControlName="color" format="hex" inline />
+        <span [style.background]="colorPreview" class="colorPreview"></span>
+        <span class="hex">{{ colorPreview }}</span>
+      </div>
+
+    </div>
+  </form>
+
+  <ng-template #footer>
+    <p-button
+      (click)="visible.set(false)"
+      label="Cancel"
+      severity="secondary"
+      size="small"
+      variant="outlined"
+    />
+    <p-button
+      (click)="save()"
+      [disabled]="affectionForm.invalid"
+      [loading]="loading()"
+      label="Create"
+      size="small"
+    />
+  </ng-template>
+</p-dialog>

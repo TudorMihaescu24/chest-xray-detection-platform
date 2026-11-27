@@ -1,0 +1,205 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+
+  ::ng-deep .p-toolbar {
+    background-color: #121212 !important;
+    border-radius: 0;
+    border: none;
+    border-bottom: 1px solid var(--p-surface-600);
+  }
+
+  ::ng-deep .topHeader {
+    padding: 8px 32px;
+    height: 60px;
+  }
+
+  ::ng-deep .ql-editor {
+    height: 100%;
+  }
+
+  ::ng-deep .p-togglebutton-label {
+    font-size: 0.8rem;
+  }
+
+  ::ng-deep p-scroll-panel {
+    width: 100%;
+    height: 100%;
+
+    .p-scrollpanel-content {
+      overflow-x: hidden !important;
+      width: 100% !important;
+      box-sizing: border-box;
+    }
+
+    .p-scrollpanel-bar-x {
+      display: none;
+    }
+  }
+}
+
+.topHeader h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.card-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--p-surface-100);
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr;
+  flex: 1;
+  min-height: 0;
+  padding: 32px;
+  gap: 32px;
+  overflow: hidden;
+
+  ::ng-deep p-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  ::ng-deep .p-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  ::ng-deep .p-card-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  ::ng-deep .p-card-content {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.editor-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+::ng-deep .section-editor {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  .p-editor-toolbar {
+    flex-shrink: 0;
+    border-bottom: 1px solid var(--p-surface-700);
+  }
+
+  .p-editor-content {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .ql-container {
+    height: 100%;
+    border: none;
+    font-family: inherit;
+    font-size: 0.875rem;
+  }
+
+  .ql-editor {
+    height: 100%;
+    overflow-y: auto;
+    color: var(--p-surface-100);
+    line-height: 1.6;
+
+    &.ql-blank::before {
+      color: var(--p-surface-500);
+      font-style: normal;
+    }
+  }
+}
+
+.scroll-area {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.preview {
+  padding: 20px;
+  line-height: 1.7;
+  font-size: 0.9rem;
+  color: var(--p-surface-100);
+  min-width: 0;
+
+  ::ng-deep h3 {
+    margin: 1.2rem 0 0.5rem;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--p-surface-50);
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+
+  ::ng-deep p {
+    margin: 0.4rem 0;
+    white-space: pre-line;
+    word-break: normal;
+  }
+
+  ::ng-deep ul, ::ng-deep ol {
+    padding-left: 1.5rem;
+    margin: 0.5rem 0;
+  }
+
+  ::ng-deep strong {
+    color: var(--p-surface-50);
+  }
+}

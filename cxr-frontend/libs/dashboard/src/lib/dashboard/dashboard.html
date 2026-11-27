@@ -1,0 +1,18 @@
+<div class="container">
+  <lib-info-card header="TOTAL" [value]="noOfReports()" label="Reports"></lib-info-card>
+  <lib-info-card header="DRAFTS" [value]="totalDrafts()" label="Pending"></lib-info-card>
+  <lib-info-card header="COMPLETED" [value]="totalCompleted()" label="Finalized"></lib-info-card>
+
+  <p-card class="reports">
+    <lib-table-component [pagedReports]="pagedReports()" (reportDeleted)="reports.update(list => list.filter(r => r.reportId !== $event))"></lib-table-component>
+    <ng-template #footer>
+      <p-paginator
+        class="paginator"
+        [first]="first()"
+        [rows]="rows()"
+        [totalRecords]="reports().length"
+        (onPageChange)="onPageChange($event)"
+      />
+    </ng-template>
+  </p-card>
+</div>

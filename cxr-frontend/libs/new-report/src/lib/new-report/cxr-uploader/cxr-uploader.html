@@ -1,0 +1,51 @@
+<p-card>
+  <ng-template #header>
+
+
+    <div class="header">
+      <div class="p-card-title">X-ray Upload</div>
+
+      @if (!file()) {
+        <p-button size="small" (click)="fileUpload.choose()">
+          <svg [size]="16" [strokeWidth]="1.5" lucidePlus></svg>
+          <span pButtonLabel>Add New</span>
+        </p-button>
+      } @else {
+        <p-button size="small" severity="danger" (click)="clearFile()">
+          <svg [size]="16" [strokeWidth]="1.5" lucideX></svg>
+          <span pButtonLabel>Cancel</span>
+        </p-button>
+      }
+    </div>
+  </ng-template>
+  <div class="container">
+    <p-fileupload
+      class="fileUploader"
+      #fileUpload
+      name="myfile"
+      [customUpload]="true"
+      [multiple]="false"
+      [fileLimit]="1"
+      accept="image/*"
+      maxFileSize="5000000"
+      (click)="fileUpload.choose()"
+      (onSelect)="selectFile($event)">
+      <ng-template #header>
+      </ng-template>
+
+      <ng-template #content>
+        @if (file()) {
+          <div class="preview" [style.backgroundImage]="'url(' + fileURL() + ')'"></div>
+        }
+      </ng-template>
+
+      <ng-template class="empty" #empty>
+        <div class="centerInfo">
+          <svg [size]="32" [strokeWidth]="1.5" lucideUpload></svg>
+          <p class="mt-6 mb-0">Drag and drop a file here to automatically analyze.</p>
+        </div>
+      </ng-template>
+    </p-fileupload>
+  </div>
+
+</p-card>

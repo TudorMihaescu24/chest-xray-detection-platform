@@ -1,0 +1,39 @@
+<div class="container">
+  <p>PROGRESS</p>
+
+  <div class="progress">
+    @for (step of steps(); track $index; let last = $last) {
+
+      <div class="step"
+           [class.activeStep]="step.status === 'active'"
+           [class.correctStep]="step.status === 'success'"
+           [class.errorStep]="step.status === 'error'">
+
+        @switch (step.status) {
+          @case ('success') {
+            <svg [size]="16" [strokeWidth]="2" lucideCheck />
+          }
+          @case ('error') {
+            <svg [size]="16" [strokeWidth]="2" lucideX />
+          }
+          @case ('active') {
+            <p-progressSpinner></p-progressSpinner>
+          }
+          @default {
+            <p>{{ $index + 1 }}</p>
+          }
+        }
+      </div>
+
+      <span [class.correct]="step.status === 'success'"
+            [class.error]="step.status === 'error'">
+      {{ step.label }}
+    </span>
+
+      @if (!last) {
+        <hr [class.correctHr]="step.status === 'success'" />
+      }
+
+    }
+  </div>
+</div>

@@ -1,0 +1,48 @@
+@if (exports().length > 0) {
+
+  <p-table class="table" [value]="exports()">
+    <ng-template #header>
+      <tr>
+        <th>Patient</th>
+        <th>Report ID</th>
+        <th>Status</th>
+        <th>Active</th>
+        <th style="width: 6rem"></th>
+      </tr>
+    </ng-template>
+
+    <ng-template #body let-export>
+      <tr>
+        <td>{{ export.patientFirstName }} {{ export.patientLastName }}</td>
+        <td class="report-id">{{ export.reportId }}</td>
+        <td>
+          <p-tag [value]="statusName(export)" [severity]="statusSeverity(export)" />
+        </td>
+        <td>{{ duration(export) }}</td>
+        <td>
+          <div class="buttonGroup">
+            <p-button class="iconbutton" severity="danger" size="small" (click)="expire(export.token)">
+              <svg [size]="20" [strokeWidth]="1.5" lucideClockAlert />
+            </p-button>
+            <p-button class="iconbutton" severity="info" size="small" (click)="openEmailDialog(export)">
+              <svg [size]="20" [strokeWidth]="1.5" lucideMail />
+            </p-button>
+            <p-button class="iconbutton" severity="warn" size="small" (click)="copyLink(export.token)">
+              <svg [size]="20" [strokeWidth]="1.5" lucideCopy />
+            </p-button>
+            <p-button class="iconbutton" severity="secondary" size="small" (click)="redirect(export.token)">
+              <svg [size]="20" [strokeWidth]="1.5" lucideArrowRight />
+            </p-button>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+
+} @else {
+  <div class="empty">
+    <svg [size]="32" [strokeWidth]="1.5" lucideCircleAlert></svg>
+    <p>No exports found</p>
+  </div>
+}
+<lib-dialog-send-email [visible]="emailDialogVisible()" (visibleChange)="emailDialogVisible.set($event)" [export]="selectedExport()" />

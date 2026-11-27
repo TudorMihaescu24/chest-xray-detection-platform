@@ -1,0 +1,27 @@
+<p-card class="diagnose">
+  <ng-template #header>
+    <div class="header">
+      <div class="p-card-title">Diagnostic Report</div>
+      <div class="actions">
+        <p-button size="small" severity="primary" [loading]="generating()" (click)="generate()">
+          <svg [size]="16" [strokeWidth]="1.5" lucideSparkles></svg>
+          <span pButtonLabel>Generate</span>
+        </p-button>
+        <p-button size="small" variant="outlined" severity="secondary" (click)="openEdit()">
+          <svg [size]="16" [strokeWidth]="1.5" lucideSquarePen></svg>
+          <span pButtonLabel>Edit</span>
+        </p-button>
+      </div>
+    </div>
+  </ng-template>
+
+  <p-scrollPanel class="scroll" [style]="{ width: '100%', height: '100%' }">
+    @if (diagnostic()) {
+      <div class="markdown" [innerHTML]="renderedMarkdown()"></div>
+    } @else {
+      <div class="empty">
+        <p>No diagnostic generated yet. Click <strong>Generate</strong> to create one.</p>
+      </div>
+    }
+  </p-scrollPanel>
+</p-card>
